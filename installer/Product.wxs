@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="碟漾 DiscRipple"
+           Manufacturer="DiscRipple"
+           Version="1.1.0"
+           UpgradeCode="{DE4059A5-D0F5-43B8-A241-3CFA57AAD7CC}"
+           Language="2052"
+           Codepage="936"
+           Scope="perUser">
+
+    <MajorUpgrade DowngradeErrorMessage="已安装更新版本，请先在“应用和功能”中卸载后再安装。" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon" SourceFile="..\src\ShiGuang\assets\app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <!-- 安装到当前用户的 %LOCALAPPDATA%\Programs\DiscRipple，无需管理员权限 -->
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="DiscRipple" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ProgramMenuDir" Name="碟漾 DiscRipple" />
+    </StandardDirectory>
+
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="..\dist\ShiGuang\**" />
+    </ComponentGroup>
+
+    <ComponentGroup Id="Shortcuts">
+      <Component Id="StartMenuShortcut" Directory="ProgramMenuDir" Guid="{04D9E5E7-0E5B-43FF-93BA-19C4C8BABC01}">
+        <Shortcut Id="StartMenuShortcut"
+                  Name="碟漾 DiscRipple"
+                  Description="本地光盘音乐播放器"
+                  Target="[INSTALLFOLDER]ShiGuang.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon" />
+        <RemoveFolder Id="RemoveProgramMenuDir" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\DiscRipple" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- 卸载时清除应用注册的 Windows 自动播放项 -->
+    <ComponentGroup Id="Cleanup">
+      <Component Id="AutoplayCleanup" Directory="INSTALLFOLDER" Guid="{DDCE66C8-6563-476C-A61E-0B19D9C11179}">
+        <RegistryValue Root="HKCU" Key="Software\DiscRipple" Name="AutoplayCleanup" Type="integer" Value="1" KeyPath="yes" />
+
+        <RemoveRegistryKey Root="HKCU" Action="removeOnUninstall"
+                           Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\ShiGuangPlayDisc" />
+        <RemoveRegistryKey Root="HKCU" Action="removeOnUninstall"
+                           Key="Software\Classes\ShiGuang.Disc" />
+
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\PlayCDAudioOnArrival" Name="ShiGuangPlayDisc" />
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\PlayEnhancedCDOnArrival" Name="ShiGuangPlayDisc" />
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\PlayDVDAudioOnArrival" Name="ShiGuangPlayDisc" />
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\PlayDVDMovieOnArrival" Name="ShiGuangPlayDisc" />
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\PlayBluRayOnArrival" Name="ShiGuangPlayDisc" />
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\HandleVideoCDOnArrival" Name="ShiGuangPlayDisc" />
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\MixedContentOnArrival" Name="ShiGuangPlayDisc" />
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\UnknownContentOnArrival" Name="ShiGuangPlayDisc" />
+
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlersDefaultSelection\PlayCDAudioOnArrival" Name="ShiGuangPlayDisc" />
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlersDefaultSelection\PlayEnhancedCDOnArrival" Name="ShiGuangPlayDisc" />
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlersDefaultSelection\PlayDVDAudioOnArrival" Name="ShiGuangPlayDisc" />
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlersDefaultSelection\PlayDVDMovieOnArrival" Name="ShiGuangPlayDisc" />
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlersDefaultSelection\PlayBluRayOnArrival" Name="ShiGuangPlayDisc" />
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlersDefaultSelection\HandleVideoCDOnArrival" Name="ShiGuangPlayDisc" />
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlersDefaultSelection\MixedContentOnArrival" Name="ShiGuangPlayDisc" />
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlersDefaultSelection\UnknownContentOnArrival" Name="ShiGuangPlayDisc" />
+      </Component>
+    </ComponentGroup>
+
+    <Feature Id="Main" Title="碟漾 DiscRipple" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentGroupRef Id="Shortcuts" />
+      <ComponentGroupRef Id="Cleanup" />
+    </Feature>
+  </Package>
+</Wix>

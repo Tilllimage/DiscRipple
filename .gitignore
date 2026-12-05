@@ -1,0 +1,65 @@
+# ============================================================
+# 碟漾 DiscRipple - Git 忽略规则
+# ============================================================
+
+# ---------- 构建产物 ----------
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+[Oo]ut/
+[Dd]ist/
+[Pp]ackages/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.sln.upgrade
+.vs/
+
+# ---------- 安装包 / 发布文件 ----------
+*.msi
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+*.nupkg
+*.zip
+AppPackages/
+BundleArtifacts/
+
+# ---------- 测试与覆盖率 ----------
+TestResults/
+[Tt]est[Rr]esults/
+*.trx
+*.coverage
+*.coveragexml
+
+# ---------- 日志与本地缓存 ----------
+*.log
+logs/
+cache/
+WebView2/
+
+# ---------- 签名与密钥 ----------
+*.pfx
+*.snk
+
+# ---------- 编辑器与 IDE ----------
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.swp
+*~
+
+# ---------- 系统文件 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 临时目录 ----------
+.screenshots/
+.trae/
+.trae-html-share-packages/
